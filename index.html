@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OS Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css" media="(min-width: 769px)">
+    <link rel="stylesheet" href="css/mobile.css" media="(max-width: 768px)">
+</head>
+
+<body>
+
+    <!-- Desktop Layout (Windows 11) -->
+    <div id="desktop-ui" class="desktop-container">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" onclick="openApp('computer')">
+                <span class="material-symbols-rounded icon-img blue">computer</span>
+                <span class="icon-label">My Computer</span>
+            </div>
+            <div class="desktop-icon" onclick="openApp('recycle')">
+                <span class="material-symbols-rounded icon-img grey">recycling</span>
+                <span class="icon-label">Recycle Bin</span>
+            </div>
+            <div class="desktop-icon" onclick="openApp('gallery')">
+                <span class="material-symbols-rounded icon-img purple">photo_library</span>
+                <span class="icon-label">Gallery</span>
+            </div>
+            <div class="desktop-icon" onclick="openApp('youtube')">
+                <span class="material-symbols-rounded icon-img red">play_circle</span>
+                <span class="icon-label">YouTube</span>
+            </div>
+            <div class="desktop-icon" onclick="openApp('camera')">
+                <span class="material-symbols-rounded icon-img teal">camera_alt</span>
+                <span class="icon-label">Camera</span>
+            </div>
+        </div>
+
+        <!-- Windows Container -->
+        <div id="windows-area"></div>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="glass-panel">
+            <div class="start-search">
+                <span class="material-symbols-rounded">search</span>
+                <input type="text" placeholder="Search for apps, settings, and documents">
+            </div>
+            <div class="pinned-apps">
+                <p class="section-title">Pinned</p>
+                <div class="app-grid">
+                    <div class="start-app" onclick="openApp('gallery')">
+                        <span class="material-symbols-rounded purple">photo_library</span>
+                        <span>Gallery</span>
+                    </div>
+                    <div class="start-app" onclick="openApp('camera')">
+                        <span class="material-symbols-rounded teal">camera_alt</span>
+                        <span>Camera</span>
+                    </div>
+                    <div class="start-app" onclick="openApp('youtube')">
+                        <span class="material-symbols-rounded red">play_circle</span>
+                        <span>YouTube</span>
+                    </div>
+                    <div class="start-app" onclick="openApp('calculator')">
+                        <span class="material-symbols-rounded orange">calculate</span>
+                        <span>Calculator</span>
+                    </div>
+                    <div class="start-app" onclick="openApp('settings')">
+                        <span class="material-symbols-rounded grey">settings</span>
+                        <span>Settings</span>
+                    </div>
+                    <div class="start-app" onclick="openApp('browser')">
+                        <span class="material-symbols-rounded blue">public</span>
+                        <span>Edge</span>
+                    </div>
+                </div>
+            </div>
+            <div class="start-footer">
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <span>User</span>
+                </div>
+                <span class="material-symbols-rounded power-btn">power_settings_new</span>
+            </div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar glass-panel">
+            <!-- Left: Weather Widget -->
+            <div class="taskbar-widget">
+                <span class="material-symbols-rounded icon sun">wb_sunny</span>
+                <div class="widget-text">
+                    <span class="temp">78°F</span>
+                    <span class="desc">Sunny</span>
+                </div>
+            </div>
+
+            <!-- Center: Start, Search, Pinned Apps -->
+            <div class="taskbar-icons">
+                <div class="taskbar-icon start-btn" onclick="toggleStartMenu()" title="Start">
+                    <span class="material-symbols-rounded logo blue">grid_view</span>
+                </div>
+
+                <div class="taskbar-search-bar">
+                    <span class="material-symbols-rounded">search</span>
+                    <span>Search</span>
+                </div>
+
+                <div class="taskbar-icon" onclick="minMaxAll()" title="Task View">
+                    <span class="material-symbols-rounded">desktop_windows</span>
+                </div>
+
+                <div class="taskbar-icon pinned" id="tb-explorer" onclick="openApp('explorer')">
+                    <span class="material-symbols-rounded yellow">folder</span>
+                </div>
+
+                <div class="taskbar-icon pinned" id="tb-edge" onclick="openApp('browser')">
+                    <span class="material-symbols-rounded blue">public</span>
+                </div>
+
+                <div class="taskbar-icon pinned" id="tb-store" onclick="openApp('store')">
+                    <span class="material-symbols-rounded icon-img blue">shopping_bag</span>
+                </div>
+
+                <!-- Dynamic active apps appended here -->
+            </div>
+
+            <!-- Right: System Tray -->
+            <div class="system-tray">
+                <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                <span class="material-symbols-rounded">wifi</span>
+                <span class="material-symbols-rounded">volume_up</span>
+                <span class="material-symbols-rounded">battery_5_bar</span>
+                <div class="clock-date">
+                    <span id="desktop-time">12:00 PM</span>
+                    <span id="desktop-date">10/24/2025</span>
+                </div>
+                <div class="show-desktop-slice" onclick="minMaxAll()"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Layout (Android) -->
+    <div id="mobile-ui" class="mobile-container">
+        <div class="phone-frame">
+            <div class="notch"></div>
+
+            <!-- System Status Bar -->
+            <div class="status-bar">
+                <span id="mobile-time">12:00</span>
+                <div class="status-icons">
+                    <span class="material-symbols-rounded">signal_cellular_4_bar</span>
+                    <span class="material-symbols-rounded">wifi</span>
+                    <span class="material-symbols-rounded">battery_full</span>
+                </div>
+            </div>
+
+            <!-- Home Screen -->
+            <div id="mobile-home" class="screen active">
+                <div class="weather-widget glass-panel">
+                    <span class="material-symbols-rounded sun">wb_sunny</span>
+                    <div class="temp">72°</div>
+                    <div class="city">San Francisco</div>
+                </div>
+
+                <div class="mobile-app-grid">
+                    <div class="mobile-app" onclick="openMobileApp('gallery')">
+                        <div class="app-icon purple"><span class="material-symbols-rounded">photo_library</span></div>
+                        <span>Gallery</span>
+                    </div>
+                    <div class="mobile-app" onclick="openMobileApp('camera')">
+                        <div class="app-icon teal"><span class="material-symbols-rounded">camera_alt</span></div>
+                        <span>Camera</span>
+                    </div>
+                    <div class="mobile-app" onclick="openMobileApp('youtube')">
+                        <div class="app-icon red"><span class="material-symbols-rounded">play_circle</span></div>
+                        <span>YouTube</span>
+                    </div>
+                    <div class="mobile-app" onclick="openMobileApp('phone')">
+                        <div class="app-icon green"><span class="material-symbols-rounded">call</span></div>
+                        <span>Phone</span>
+                    </div>
+                </div>
+
+                <div class="mobile-dock glass-panel">
+                    <div class="dock-icon" onclick="openMobileApp('phone')"><span
+                            class="material-symbols-rounded green">call</span></div>
+                    <div class="dock-icon"><span class="material-symbols-rounded blue">chat_bubble</span></div>
+                    <div class="dock-icon"><span class="material-symbols-rounded white">apps</span></div>
+                    <div class="dock-icon"><span class="material-symbols-rounded yellow">chrome_reader_mode</span></div>
+                </div>
+            </div>
+
+            <!-- App Screen Container -->
+            <div id="mobile-app-view" class="screen">
+                <div class="app-header">
+                    <span class="material-symbols-rounded back-btn" onclick="closeMobileApp()">arrow_back</span>
+                    <span id="mobile-app-title">App Name</span>
+                </div>
+                <div id="mobile-app-content"></div>
+            </div>
+
+            <!-- Navigation Bar -->
+            <div class="mobile-nav-bar">
+                <span class="nav-pill" onclick="goHome()"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates for Apps (Used by both Desktop and Mobile JS) -->
+    <template id="tmpl-gallery">
+        <div class="app-gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=500')">
+                </div>
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1501854140884-074cf2bda3e2?w=500')">
+                </div>
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500')">
+                </div>
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500')">
+                </div>
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500')">
+                </div>
+                <div class="gallery-item"
+                    style="background-image: url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=500')">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tmpl-camera">
+        <div class="app-camera">
+            <video id="camera-feed" autoplay playsinline></video>
+            <div class="camera-controls">
+                <div class="shutter-btn"></div>
+            </div>
+            <div id="camera-error" style="display:none; color: white; padding: 20px; text-align: center;">
+                Camera access denied or unavailable.
+            </div>
+        </div>
+    </template>
+
+    <template id="tmpl-youtube">
+        <div class="app-youtube">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </template>
+
+    <template id="tmpl-phone">
+        <div class="app-phone">
+            <div class="phone-display">
+                <input type="text" id="phone-input" readonly>
+            </div>
+            <div class="phone-keypad">
+                <div class="key" onclick="dial('1')">1</div>
+                <div class="key" onclick="dial('2')">2</div>
+                <div class="key" onclick="dial('3')">3</div>
+                <div class="key" onclick="dial('4')">4</div>
+                <div class="key" onclick="dial('5')">5</div>
+                <div class="key" onclick="dial('6')">6</div>
+                <div class="key" onclick="dial('7')">7</div>
+                <div class="key" onclick="dial('8')">8</div>
+                <div class="key" onclick="dial('9')">9</div>
+                <div class="key" onclick="dial('*')">*</div>
+                <div class="key" onclick="dial('0')">0</div>
+                <div class="key" onclick="dial('#')">#</div>
+            </div>
+            <div class="call-btn" onclick="makeCall()">
+                <span class="material-symbols-rounded">call</span>
+            </div>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/apps.js"></script>
+    <script src="js/desktop.js"></script>
+    <script src="js/mobile.js"></script>
+</body>
+
+</html>

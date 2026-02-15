@@ -1,0 +1,251 @@
+:root {
+    --bg-desktop: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+    /* Abstract Blue */
+    --bg-mobile: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop');
+    /* Abstract mobile bg */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --primary-color: #0078d4;
+    --text-color: #ffffff;
+    --taskbar-bg: rgba(243, 243, 243, 0.5);
+    /* Light blurred */
+    --taskbar-dark: rgba(32, 32, 32, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body {
+    overflow: hidden;
+    background-color: #000;
+    color: var(--text-color);
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Switch visibility based on breakpoints */
+@media (min-width: 769px) {
+    #mobile-ui {
+        display: none !important;
+    }
+
+    #desktop-ui {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #desktop-ui {
+        display: none !important;
+    }
+
+    #mobile-ui {
+        display: flex !important;
+    }
+}
+
+/* Apps Common Styles */
+.app-gallery {
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.app-youtube {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background: #000;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.app-camera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+video#camera-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.shutter-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.shutter-btn:active {
+    transform: scale(0.95);
+}
+
+.app-phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.phone-display {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#phone-input {
+    width: 100%;
+    font-size: 2rem;
+    text-align: center;
+    background: transparent;
+    border: none;
+    color: inherit;
+    outline: none;
+}
+
+.phone-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.key {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin: 0 auto;
+    transition: background 0.2s;
+}
+
+.key:active {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.call-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #4caf50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+}
+
+/* Material Icons Colors */
+.material-symbols-rounded.blue {
+    color: #4285f4;
+}
+
+.material-symbols-rounded.red {
+    color: #ea4335;
+}
+
+.material-symbols-rounded.green {
+    color: #34a853;
+}
+
+.material-symbols-rounded.yellow {
+    color: #fbbc05;
+}
+
+.material-symbols-rounded.teal {
+    color: #009688;
+}
+
+.material-symbols-rounded.purple {
+    color: #9c27b0;
+}
+
+.material-symbols-rounded.grey {
+    color: #7f8c8d;
+}
+
+.material-symbols-rounded.white {
+    color: #ecf0f1;
+}
+
+.material-symbols-rounded.orange {
+    color: #e67e22;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
